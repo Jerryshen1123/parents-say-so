@@ -1,0 +1,30 @@
+/* Story one — illustrated classroom */
+#frame:has(.scene-class){container-type:size;background:#211c37}
+#stage.scene-class{height:100%;background:#211c37;isolation:isolate}
+#stage.scene-class:before{content:"";position:absolute;inset:0;height:auto;border:0;border-radius:0;background:url(./classroom.png) center top/cover no-repeat;transform-origin:50% 0;animation:take-seat 2.5s cubic-bezier(.54,0,.15,1) both;z-index:-2}
+@keyframes take-seat{0%,22%{transform:scale(3.1)}100%{transform:scale(1)}}
+#stage.scene-class:after{content:"";inset:0;pointer-events:none;background:linear-gradient(transparent 48%,#211c37a8);z-index:-1;transition:background-color .45s}
+#stage.scene-class[data-beat=memory]:after{background-color:#211c3780}
+.scene-class #place{display:none}
+#stage.scene-class #paper{width:auto;height:62%;aspect-ratio:1080/1448;left:50%;margin:0;top:6%;translate:-50% 0;filter:drop-shadow(0 1cqh 1.5cqh #2b163b66);transition:left .5s,top .5s,opacity .5s}
+#stage.scene-class #paper .face{background:transparent url(./exam.png) center/contain no-repeat;box-shadow:none}
+.scene-class .face>*{visibility:hidden}
+.scene-class .back{font-size:0;background:#ffebc9;box-shadow:inset 0 0 3cqh #ed914477}
+.scene-class.await-flip #paper{cursor:grab;touch-action:none}
+.scene-class.await-flip #paper:active{cursor:grabbing}
+.scene-class #hint{bottom:36%;background:#211c37;color:#fff0d7;font-size:clamp(12px,3cqh,18px)}
+#stage.scene-class:is([data-beat=peer],[data-beat=choose],[data-beat=answer1]) #paper{left:26%;top:13%}
+#stage.scene-class[data-beat=answer0] #paper{top:55%}
+#stage.scene-class[data-beat=answer2] #paper{left:62%}
+.scene-class~#box{inset:auto 5% 4%;height:24%;padding:2.7cqh 4cqw 1.5cqh;background:#211c37f5;border-radius:2.6cqh 3.6cqh 2cqh 3cqh;color:#fff0d7;box-shadow:0 .65cqh #150f29}
+.scene-class~#box #who{margin:-5.4cqh 0 1cqh;font-size:clamp(13px,2.8cqh,18px);background:#ffc45c;color:#211c37;padding:.4cqh 1.6cqw}
+.scene-class~#box #who.dad{background:#d94b2d;color:#fff0d7}
+.scene-class~#box #text{font-size:clamp(15px,3.7cqh,24px);line-height:1.5}
+.scene-class~#box #next{font-size:clamp(11px,2.2cqh,14px)}
+.scene-class~#choices{padding:3cqh 5% 3cqh 45%;background:linear-gradient(90deg,#211c3733,#211c37e8 57%);gap:2.6cqh}
+.scene-class~#choices h3{color:#ffc45c;font-size:clamp(16px,4cqh,26px)}
+.scene-class~#choices button{background:#fff0d7;padding:2cqh 2cqw;font-size:clamp(14px,3.2cqh,21px);box-shadow:0 .7cqh #d94b2d}
+.scene-class~#choices button:is(:hover,:focus-visible){background:#ffc45c}
+#frame:has(.scene-class[data-beat=choose]) #box{visibility:hidden}
+#frame:has(.scene-class[data-beat=choose]) #box *{visibility:hidden!important}
+@media(prefers-reduced-motion:reduce){#stage.scene-class:before,.scene-class #hint{animation:none}#stage.scene-class #paper{transition:none}}
