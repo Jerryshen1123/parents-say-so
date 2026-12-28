@@ -1,0 +1,22 @@
+{
+ "name": "爸媽說了算",
+ "short_name": "爸媽說了算",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#2D1C36",
+ "theme_color": "#2D1C36",
+ "icons": [
+  {
+   "src": "icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

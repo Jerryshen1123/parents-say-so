@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>爸媽說了算</title>
+<!-- 加到主畫面後以全螢幕 App 方式開啟（iPhone / Android） -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="爸媽說了算">
+<meta name="theme-color" content="#2D1C36">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>#loader{z-index:1000;color:#fbf1e4;background:#2d1c36;place-content:center;justify-items:center;gap:14px;font:700 16px/1.4 Noto Sans TC,system-ui,sans-serif;animation:0s 30s forwards loader-giveup;display:grid;position:fixed;inset:0}#loader.off{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}#loader i{gap:10px;display:flex}#loader i b{background:#f3ab72;border-radius:50%;width:14px;height:14px;animation:.9s ease-in-out infinite loader-dot}#loader i b:nth-child(2){background:#df4327;animation-delay:.15s}#loader i b:nth-child(3){background:#ce447a;animation-delay:.3s}@keyframes loader-dot{0%,60%,to{transform:none}30%{transform:translateY(-12px)}}@keyframes loader-giveup{to{visibility:hidden}}</style>
+  <script type="module" crossorigin src="./assets/index-SfpsZwhF.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CboVuzaT.css">
+</head>
+<body>
+<div id="loader" role="status"><i><b></b><b></b><b></b></i><span>載入中 <span id="loader-pct">0%</span></span></div>
+<div id="home-view">
+<div class="page">
+  <div class="hero" id="hero">
+    <img class="logo" src="./assets/logo.webp" alt="爸媽說了算">
+    <img class="subtitle" src="./assets/home-subtitle.webp" alt="那些年，你也聽過這些話嗎？">
+    <a class="start" href="#story" aria-label="開始遊戲"><img src="./assets/home-startbtn.webp" alt=""></a>
+    <div class="tip">把滑鼠移到家長身上看看</div>
+  </div>
+  <div class="card" id="card"><div class="empty">點圖上的家長，看看他們的口頭禪</div></div>
+  <a class="home-go" href="#story">開始遊戲 →</a>
+</div>
+</div>
+<div id="select-view" hidden inert>
+  <button class="sel-back" id="sel-back" type="button" aria-label="回首頁"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+  <div class="select" id="select">
+    <button class="story-card s1" type="button" data-story="1" aria-label="故事一：這次考第幾名？"><img class="ring" src="./assets/story-frame1.webp" alt=""><img class="pic" src="./assets/story-card1.webp" alt=""></button>
+    <button class="story-card s2" type="button" data-story="2" aria-label="故事二"><img class="ring" src="./assets/story-frame2.webp" alt=""><img class="pic" src="./assets/story-card2.webp" alt=""></button>
+    <button class="story-card s3" type="button" data-story="3" aria-label="故事三"><img class="ring" src="./assets/story-frame3.webp" alt=""><img class="pic" src="./assets/story-card3.webp" alt=""></button>
+    <button class="story-card s4" type="button" data-story="4" aria-label="故事四"><img class="ring" src="./assets/story-frame4.webp" alt=""><img class="pic" src="./assets/story-card4.webp" alt=""></button>
+    <div class="sel-soon" id="sel-soon" aria-live="polite"></div>
+  </div>
+</div>
+<button id="home-btn" type="button" hidden aria-label="回首頁"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
+<div id="app" hidden><div class="frame" id="frame">
+  <div id="title">
+    <div class="top"><img src="./assets/logo.webp" alt="爸媽說了算"><p>故事一｜這次考第幾名？</p></div>
+    <button class="go" id="start">開始回憶</button>
+  </div>
+  <img id="bg-class" src="./assets/class-room.webp" alt="">
+  <img id="bg-after" src="./assets/class-after.webp" alt="放學後空無一人的教室">
+  <div id="teacher"><div id="teacher-body"><img data-pose="walk1" src="./assets/teacher-walk1.webp" alt=""><img data-pose="walk1b" src="./assets/teacher-walk1b.webp" alt=""><img data-pose="walk2" src="./assets/teacher-walk2.webp" alt=""><img data-pose="walk2b" src="./assets/teacher-walk2b.webp" alt=""><img data-pose="stand" src="./assets/teacher-stand.webp" alt=""><img data-pose="talk" src="./assets/teacher-talk.webp" alt=""></div></div>
+  <img id="fg-class" src="./assets/class-front.webp" alt="">
+  <div id="stage" class="scene-class">
+    <div id="place">教室</div>
+    <img id="dad" src="./assets/dad.webp" alt="成績 KPI 爸">
+    <div id="door"><i></i></div>
+    <div id="notebook"></div>
+    <div id="classmate"><img src="./assets/classmate.webp" alt="旁邊的同學"><img class="mouth" src="./assets/classmate-mouth1.webp" alt=""><img class="mouth" src="./assets/classmate-mouth2.webp" alt=""><img class="mouth" src="./assets/classmate-mouth3.webp" alt=""><div class="mood" data-mood="sad"><img src="./assets/classmate-sad.webp" alt="有點失落的同學"><img class="mouth" src="./assets/classmate-sad-mouth1.webp" alt=""><img class="mouth" src="./assets/classmate-sad-mouth2.webp" alt=""><img class="mouth" src="./assets/classmate-sad-mouth3.webp" alt=""></div><div class="mood" data-mood="wow"><img src="./assets/classmate-wow.webp" alt="驚訝的同學"><img class="mouth" src="./assets/classmate-wow-mouth1.webp" alt=""><img class="mouth" src="./assets/classmate-wow-mouth2.webp" alt=""><img class="mouth" src="./assets/classmate-wow-mouth3.webp" alt=""></div></div>
+    <img id="pass" src="./assets/exam-pass.webp" alt="老師把考卷遞到你手上">
+    <div id="paper">
+      <div class="sheet">
+        <div class="face">
+          <img src="./assets/exam-paper.webp" alt="數學第二次段考考卷，58 分">
+          <div class="q x" style="top:30.6%"><i class="fix">重新算一次</i></div>
+          <div class="q x" style="top:38.9%"></div>
+          <div class="q x" style="top:55.6%"></div>
+          <s id="sign">王志明</s>
+        </div>
+        <div class="back">（考卷背面）</div>
+      </div>
+    </div>
+    <div id="desk"><img src="./assets/desk-1.webp" alt="桌上的課本，兩隻手把課本掀起來"><img class="after" src="./assets/desk-2.webp" alt="折好的考卷塞在課本底下"><svg viewBox="0 0 965 1318" aria-hidden="true"><path d="M240 968 L272 846 L288 846 Q290 898 330 902 L606 902 Z"/></svg></div>
+    <div id="fold"><img src="./assets/fold0.webp" alt="" draggable="false"><img src="./assets/fold1.webp" alt="" draggable="false"><img src="./assets/fold2.webp" alt="" draggable="false"><img src="./assets/fold3.webp" alt="" draggable="false"><img src="./assets/fold4.webp" alt="" draggable="false"><img src="./assets/fold5.webp" alt="" draggable="false"><img src="./assets/fold6.webp" alt="" draggable="false"><img src="./assets/fold7.webp" alt="" draggable="false"></div>
+    <div id="bag"><svg width="0" height="0" aria-hidden="true"><clipPath id="bag-shape" clipPathUnits="objectBoundingBox"><path transform="scale(0.000598086 0.001062699)" d="M14.0 116.0Q14 96 34.0 95.0L1638.0 15.0Q1658 14 1658.0 34.0L1658.0 826.0Q1658 846 1638.0 847.0L34.0 926.0Q14 927 14.0 907.0Z"/></clipPath></svg>
+      <div class="pic"><img src="./assets/bag-open.webp" alt="椅子上的書包，拉鍊還開著" draggable="false"><img class="zip" src="./assets/bag-zip1.webp" alt="" draggable="false"><img class="zip" src="./assets/bag-zip2.webp" alt="" draggable="false"><img class="zip" src="./assets/bag-zip3.webp" alt="" draggable="false"><img class="zip" src="./assets/bag-zip4.webp" alt="" draggable="false"><img class="zip" src="./assets/bag-zip5.webp" alt="" draggable="false"><img class="zip" src="./assets/bag-zip6.webp" alt="" draggable="false"><img class="zip" src="./assets/bag-zip7.webp" alt="" draggable="false"><img class="zip" src="./assets/bag-zip8.webp" alt="" draggable="false"><img class="zip" src="./assets/bag-zip9.webp" alt="" draggable="false"><img class="zip" src="./assets/bag-zip10.webp" alt="" draggable="false"><img class="hand" src="./assets/bag-hand.webp" alt="你的手，捏著拉鍊頭" draggable="false"></div>
+      <svg class="edge" viewBox="0 0 1672 941" aria-hidden="true"><path d="M14.0 116.0Q14 96 34.0 95.0L1638.0 15.0Q1658 14 1658.0 34.0L1658.0 826.0Q1658 846 1638.0 847.0L34.0 926.0Q14 927 14.0 907.0Z"/><path d="M14.0 116.0Q14 96 34.0 95.0L1638.0 15.0Q1658 14 1658.0 34.0L1658.0 826.0Q1658 846 1638.0 847.0L34.0 926.0Q14 927 14.0 907.0Z"/></svg></div>
+    <div id="hint"></div>
+  </div>
+  <div id="memory">
+    <div class="dim"></div>
+    <div id="recall"><div class="pics"><img data-m="1" src="./assets/memory-ask.webp" alt="回憶裡的爸爸看著你"><img data-m="2" src="./assets/memory-night.webp" alt="昨晚，你把課本收進書包，爸爸在旁邊問你"></div><div class="fog"><div class="mist a"></div><div class="mist b"></div></div></div>
+  </div>
+  <div id="box"><i class="dlg d-plain"></i><i class="dlg d-classmate"></i><i class="dlg d-teacher"></i><i class="dlg d-you"></i><i class="dlg d-dad"></i><div id="who"></div><div id="text"></div><div id="next">點一下繼續 ▾</div></div>
+  <div id="choices"></div>
+  <div id="intro" hidden>
+    <div id="intro-pic"><img src="./assets/class-bell.webp" alt="牆上的時鐘與學校的電鈴">
+    <img class="intro-bell" src="./assets/class-bell.webp" alt=""></div>
+    <p id="intro-title" class="card-title">教室<small>下午第一節</small></p>
+  </div>
+  <div id="chapter" hidden>
+    <div class="veil"><p class="card-title"></p></div>
+    <span class="tap">點一下繼續 ▾</span>
+  </div>
+  <div id="end"></div>
+  <div id="leave" hidden>
+    <div class="leave-card">
+      <p>要回到首頁嗎？<br>這段回憶的進度不會保存。</p>
+      <div class="leave-btns"><button id="leave-no" type="button">繼續回憶</button><button id="leave-yes" type="button">回首頁</button></div>
+    </div>
+  </div>
+</div></div>
+<div id="rotate" aria-live="polite">
+  <div class="rotate-card">
+    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g class="ph"><rect x="22" y="13" width="20" height="38" rx="4"/><path d="M29 45h6"/></g><path d="M22.8 6.6 A27 27 0 0 1 58.1 25.0"/><path d="M60.5 18.4 L58.1 25.0 L52.7 20.5"/></svg>
+    <p>請把手機轉成橫向</p>
+    <small>橫著拿，畫面會跟電腦版一樣</small>
+  </div>
+</div>
+</body>
+</html>
